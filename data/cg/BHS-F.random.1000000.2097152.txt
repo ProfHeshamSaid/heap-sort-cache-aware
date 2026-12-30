@@ -1,0 +1,28 @@
+==10309== Cachegrind, a high-precision tracing profiler
+==10309== Copyright (C) 2002-2017, and GNU GPL'd, by Nicholas Nethercote et al.
+==10309== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==10309== Command: ./b2 one BHS-F random 1000000 1
+==10309== 
+--10309-- warning: L3 cache found, using its data for the LL simulation.
+--10309-- warning: specified LL cache: line_size 64  assoc 20  total_size 272,629,760
+--10309-- warning: simulated LL cache: line_size 64  assoc 33  total_size 276,824,064
+==10309== 
+==10309== I refs:        1,298,437,763
+==10309== I1  misses:            2,121
+==10309== LLi misses:            2,056
+==10309== I1  miss rate:          0.00%
+==10309== LLi miss rate:          0.00%
+==10309== 
+==10309== D refs:          499,116,550  (321,627,753 rd   + 177,488,797 wr)
+==10309== D1  misses:       20,148,609  ( 13,452,046 rd   +   6,696,563 wr)
+==10309== LLd misses:        9,327,344  (  5,812,064 rd   +   3,515,280 wr)
+==10309== D1  miss rate:           4.0% (        4.2%     +         3.8%  )
+==10309== LLd miss rate:           1.9% (        1.8%     +         2.0%  )
+==10309== 
+==10309== LL refs:          20,150,730  ( 13,454,167 rd   +   6,696,563 wr)
+==10309== LL misses:         9,329,400  (  5,814,120 rd   +   3,515,280 wr)
+==10309== LL miss rate:            0.5% (        0.4%     +         2.0%  )
+==10309== 
+==10309== Branches:        253,027,137  (253,021,831 cond +       5,306 ind)
+==10309== Mispredicts:      42,394,118  ( 42,392,969 cond +       1,149 ind)
+==10309== Mispred rate:           16.8% (       16.8%     +        21.7%   )

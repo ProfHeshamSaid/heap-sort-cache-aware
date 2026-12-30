@@ -1,47 +1,39 @@
-# Comparisons Are Not Enough: Cache-Aware Evaluation of Binomial and Binary Heaps
+# Comparisons Are Not Enough: code and data
 
-Source code, benchmark scripts and raw measurements for the article
-"Comparisons Are Not Enough: Cache-Aware Evaluation of Binomial and Binary Heaps
-for Sorting and AI Top-k Retrieval" (H. Abusaimeh, submitted to IEEE Access).
+Code, raw measurements and figures for the article
+"Comparisons Are Not Enough: Cache-Aware Evaluation of Binomial and Binary Heaps for Sorting and Top-k Selection" by Hesham Abusaimeh.
+All measurements were made in December 2026 on one virtual machine (Intel Xeon 2.10 GHz, 4 vCPUs, GCC 13.3.0).
 
 ## Contents
 
-| Folder | What it holds |
-|---|---|
-| `code/` | C++17 implementations of binomial heap sort (BHS) and binary heap sort, the top-k selection benchmark, run scripts and plotting scripts |
-| `data/` | Raw CSV measurements used for every table and figure in the paper |
-| `figures/` | The figures as they appear in the paper |
+- `code/sorts.hpp`, `sorts_ext.hpp`: the sorting algorithms. Compile with `-DCOUNT` for operation counters and `-DSTRKEY` for string keys.
+- `code/bench2.cpp`: driver for paired timing (`pair`), counting (`count`), single runs for Cachegrind (`one`) and memory latency (`lat`).
+- `code/verify_theorems.cpp`: checks the best, worst and average comparison counts of Section V, including exhaustive enumeration for n <= 9.
+- `code/topk2.cpp`, `build_topk.sh`: top-k selection, built against a FAISS v1.16.1 source checkout.
+- `code/real_vec.py`, `real_logits.py`: derive the score files from the GloVe Twitter vectors (glove-twitter-100) and from GPT-2 small with texts of the Brown corpus. The inputs must be downloaded from their publishers.
+- `code/run_*.sh`: the experiment scripts. Results are written to `code/res/`, the directory published here as `data/`.
+- `code/cg2.py`, `stats.py`, `tables.py`, `figs.py`: summaries, paired bootstrap intervals, tables and figures.
+- `data/`: raw results. `data/cg/` holds the Cachegrind outputs.
+- `figures/`: the figures of the article.
 
-## Building
+## Reproduce
 
     cd code
-    g++ -O2 -march=native -std=c++17 -o bench_t bench.cpp              # timing
-    g++ -O2 -std=c++17 -DCOUNT -o bench_c bench.cpp                     # comparison counts
-    g++ -O2 -march=native -std=c++17 -DSTRKEY -o bench_s bench.cpp      # string keys, timing
-    g++ -O2 -std=c++17 -DSTRKEY -DCOUNT -o bench_sc bench.cpp           # string keys, counts
-    g++ -O2 -march=x86-64-v2 -std=c++17 -o bench_v bench.cpp            # portable build for Cachegrind
-    g++ -O2 -march=native -std=c++17 -o topk_t topk.cpp                 # top-k timing
-    g++ -O2 -std=c++17 -DCOUNT -o topk_c topk.cpp                       # top-k counts
+    ./build.sh && ./verify_theorems
+    mkdir -p res
+    ./run_sort.sh && ./run_sim.sh && ./run_counts.sh
+    python3 cg2.py > res/cg_summary.csv
+    ./build_topk.sh /path/to/faiss-1.16.1 && ./run_topk2.sh
+    python3 figs.py res ../figures && python3 tables.py res
 
-## Running
+The timing scripts pin the benchmark to core 2. Nothing else should run at the same time.
 
-    mkdir -p results
-    ./run_all.sh      # sorting experiments (counts, timing, memory, Cachegrind)
-    ./run_topk.sh     # top-k retrieval experiments
+## Data columns
 
-Figures: `python3 plots.py results <outdir>`, `python3 fig_heap.py`, `python3 fig_topk.py`.
-Cache summary: `python3 cg_parse.py results`. Python scripts need numpy, pandas and matplotlib;
-the Cachegrind runs need Valgrind.
+`time_*.csv`: algorithm, distribution, n, repetition, position within the randomised block, total, construction and extraction time in seconds. Rows with the same distribution, n and repetition form one block and share one input.
+`counts_*.csv`: key comparisons (`cmp`), links and other counters. `topk_*.csv`: selection times. `topkc_*.csv`: comparisons and heap entries.
+During parts of session 1, simulations, counting runs and the preparation of figures used other cores of the machine. `time_random_s2.csv` was recorded with nothing else running.
 
-## Data files
+## Licence
 
-- `counts_int.csv`, `counts_str.csv`: key comparisons per algorithm, distribution and size
-- `time_int*.csv`, `time_str*.csv`: wall-clock times (and summaries)
-- `mem.csv`: resident memory before and after sorting
-- `cg_index.csv`, `cg_summary.csv`: Cachegrind cache-miss results
-- `control_PF.csv`: control experiment for the P/F variants
-- `topk_*.csv`: top-k retrieval counts and times for vector and logit workloads
-
-## License
-
-Code: MIT License. Data and figures: CC BY 4.0.
+Code: MIT (see `LICENSE`). Data and figures: CC BY 4.0.

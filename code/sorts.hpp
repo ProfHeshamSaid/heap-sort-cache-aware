@@ -136,7 +136,7 @@ static inline void bin_init(BNode *x, key_t32 k) {
 struct Phase { double build = 0, extract = 0; };
 double now_sec();
 
-// BHS-M: faithful to the 2017 procedure; one heap allocation per element,
+// BHS-M: one heap allocation per element,
 // insertion through BINOMIAL-HEAP-UNION.
 static void bhs_malloc(key_t32 *a, size_t n, Phase *ph = nullptr) {
     double t0 = ph ? now_sec() : 0;

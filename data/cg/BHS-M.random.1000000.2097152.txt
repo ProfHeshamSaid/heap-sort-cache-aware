@@ -1,0 +1,31 @@
+==10283== Cachegrind, a high-precision tracing profiler
+==10283== Copyright (C) 2002-2017, and GNU GPL'd, by Nicholas Nethercote et al.
+==10283== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==10283== Command: ./b2 one BHS-M random 1000000 1
+==10283== 
+--10283-- warning: L3 cache found, using its data for the LL simulation.
+--10283-- warning: specified LL cache: line_size 64  assoc 20  total_size 272,629,760
+--10283-- warning: simulated LL cache: line_size 64  assoc 33  total_size 276,824,064
+==10283== brk segment overflow in thread #1: can't grow to 0x4859000
+==10283== (see section Limitations in user manual)
+==10283== NOTE: further instances of this message will not be shown
+==10283== 
+==10283== I refs:        1,721,818,312
+==10283== I1  misses:            2,151
+==10283== LLi misses:            2,086
+==10283== I1  miss rate:          0.00%
+==10283== LLi miss rate:          0.00%
+==10283== 
+==10283== D refs:          636,282,921  (423,790,424 rd   + 212,492,497 wr)
+==10283== D1  misses:       18,041,467  ( 13,913,829 rd   +   4,127,638 wr)
+==10283== LLd misses:        8,923,457  (  6,362,983 rd   +   2,560,474 wr)
+==10283== D1  miss rate:           2.8% (        3.3%     +         1.9%  )
+==10283== LLd miss rate:           1.4% (        1.5%     +         1.2%  )
+==10283== 
+==10283== LL refs:          18,043,618  ( 13,915,980 rd   +   4,127,638 wr)
+==10283== LL misses:         8,925,543  (  6,365,069 rd   +   2,560,474 wr)
+==10283== LL miss rate:            0.4% (        0.3%     +         1.2%  )
+==10283== 
+==10283== Branches:        330,802,983  (328,797,679 cond +   2,005,304 ind)
+==10283== Mispredicts:      44,347,918  ( 44,346,769 cond +       1,149 ind)
+==10283== Mispred rate:           13.4% (       13.5%     +         0.1%   )
